@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f3f0e8">
+<title>Елена Морозова — архитектор · интерьеры и частные дома</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#f3f0e8; --bg2:#eae5d8; --surface:#faf7ef; --surface2:#f0ece1;
+ --ink:#1b1915; --muted:#6e6959; --dim:#a39c8a;
+ --accent:#bf4a22; --accent-deep:#9c3a18; --accent-soft:rgba(191,74,34,.08);
+ --line:rgba(27,25,21,.14); --line-soft:rgba(27,25,21,.08);
+ --font:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+ --wide:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+ margin:0;min-width:320px;color:var(--ink);font:15px/1.7 var(--font);
+ -webkit-font-smoothing:antialiased;overflow-x:hidden;
+ background:
+  radial-gradient(ellipse at 85% -5%,rgba(191,74,34,.05),transparent 42%),
+  radial-gradient(ellipse at 8% 30%,rgba(27,25,21,.035),transparent 45%),
+  var(--bg);
+}
+::selection{background:var(--accent);color:#fff}
+a{color:var(--accent-deep)}
+a:hover{color:var(--accent)}
+.wrap{width:min(var(--wide),calc(100% - 64px));margin:auto}
+.mono{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- progress + nav ---------- */
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:60;background:transparent}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .1s linear}
+nav{
+ position:fixed;top:0;left:0;right:0;z-index:50;
+ transition:transform .5s cubic-bezier(.16,1,.3,1),background .4s,box-shadow .4s,border-color .4s;
+ border-bottom:1px solid transparent;
+}
+nav.scrolled{background:rgba(243,240,232,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line-soft);box-shadow:0 1px 0 rgba(27,25,21,.03)}
+nav.hidden{transform:translateY(-102%)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:baseline;gap:14px;text-decoration:none;color:var(--ink)}
+.brand b{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.brand span{font-family:var(--mono);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);border-left:1px solid var(--line);padding-left:14px}
+.nav-links{display:flex;align-items:center;gap:34px}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:12.5px;font-weight:600;letter-spacing:.01em;transition:color .25s}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;background:var(--ink);color:var(--bg);font-size:11.5px;font-weight:700;letter-spacing:.04em;text-decoration:none;transition:background .3s,transform .3s}
+.nav-cta:hover{background:var(--accent-deep);color:#fff;transform:translateY(-1px)}
+@media(max-width:760px){.nav-links a{display:none}.brand span{display:none}}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:140px 0 40px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center}
+.overline{display:inline-flex;align-items:center;gap:12px;color:var(--accent-deep)}
+.overline:before{content:"";width:34px;height:1px;background:var(--accent)}
+.overline .mono{color:var(--accent-deep)}
+h1{
+ margin:26px 0 0;font-size:clamp(44px,6.6vw,86px);font-weight:800;
+ letter-spacing:-.045em;line-height:.98;
+}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+h1 .w i{display:inline-block;font-style:normal;transform:translateY(110%);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+h1 .w:nth-child(1) i{transition-delay:.15s}
+h1 .w:nth-child(2) i{transition-delay:.22s}
+h1 .w:nth-child(3) i{transition-delay:.29s}
+h1 .w:nth-child(4) i{transition-delay:.36s}
+h1 .w:nth-child(5) i{transition-delay:.43s}
+h1 .w:nth-child(6) i{transition-delay:.5s}
+body.loaded h1 .w i{transform:translateY(0)}
+h1 em{font-style:normal;color:var(--accent)}
+.hero-desc{max-width:480px;margin:30px 0 0;color:var(--muted);font-size:clamp(15px,1.5vw,17.5px);line-height:1.75}
+.hero-actions{display:flex;align-items:center;gap:16px;margin-top:38px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:11px;padding:15px 26px;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-decoration:none;border:none;cursor:pointer;transition:background .3s,transform .3s,box-shadow .3s}
+.btn:hover{background:var(--accent-deep);color:#fff;transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(191,74,34,.45)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);padding:14px 24px}
+.btn-ghost:hover{border-color:var(--ink);box-shadow:none;transform:translateY(-2px)}
+.hero-facts{display:flex;gap:0;margin-top:54px;border-top:1px solid var(--line);max-width:560px}
+.hero-facts div{padding:16px 26px 4px 0}
+.hero-facts div+div{padding-left:26px;border-left:1px solid var(--line)}
+.hero-facts b{display:block;font-size:19px;font-weight:800;letter-spacing:-.03em}
+.hero-facts span{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+
+/* hero art — drawn facade */
+.art{position:relative;height:520px}
+.art svg{width:100%;height:100%;overflow:visible}
+.stroke{fill:none;stroke:var(--ink);stroke-width:1.1;stroke-linecap:square}
+.stroke-thin{stroke-width:.55}
+.stroke-thick{stroke-width:1.7}
+.stroke-accent{stroke:var(--accent)}
+.fill-soft{fill:#e9e3d4}
+.fill-accent{fill:var(--accent)}
+.art text,.about-art text,.work-art text{font-family:var(--mono);font-size:9px;letter-spacing:.12em;fill:var(--muted);text-transform:uppercase}
+.art .dim-label{fill:var(--accent-deep)}
+.draw{fill:none}
+.draw-in{stroke-dasharray:1;stroke-dashoffset:1}
+body.loaded .fade-in{animation:fadeUp 1s .9s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.art-caption{position:absolute;left:0;bottom:6px;display:flex;justify-content:space-between;width:100%}
+.scroll-hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--dim)}
+.scroll-hint span{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+.scroll-hint i{width:1px;height:34px;background:linear-gradient(var(--ink),transparent);animation:hint 2.2s ease-in-out infinite;display:block}
+@keyframes hint{0%,100%{transform:scaleY(.4);transform-origin:top;opacity:.4}50%{transform:scaleY(1);opacity:1}}
+
+/* ---------- sections ---------- */
+section{padding:110px 0}
+.sec-head{display:grid;grid-template-columns:260px 1fr;gap:60px;margin-bottom:70px;align-items:start}
+.sec-index{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--accent-deep);text-transform:uppercase;padding-top:14px}
+h2{margin:0;font-size:clamp(30px,4vw,50px);font-weight:800;letter-spacing:-.04em;line-height:1.04}
+.sec-lead{margin:22px 0 0;color:var(--muted);font-size:16px;line-height:1.8;max-width:560px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:80px;align-items:start}
+.about-art{position:relative;border:1px solid var(--line);background:var(--surface);padding:14px}
+.about-art svg{width:100%;height:auto;display:block}
+.about-art figcaption{display:flex;justify-content:space-between;padding:12px 4px 2px}
+.about-copy p{margin:0 0 20px;color:var(--muted);font-size:15.5px;line-height:1.85}
+.about-copy p strong{color:var(--ink);font-weight:700}
+.about-list{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}
+.about-list li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line-soft);font-size:14px}
+.about-list li b{font-weight:700}
+.about-list li span{color:var(--muted);text-align:right}
+.sig{margin-top:34px}
+.sig svg{width:190px;height:52px}
+.sig path{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linecap:round}
+.sig .sig-under{stroke:var(--accent);stroke-width:1}
+
+/* portfolio */
+.portfolio{background:var(--surface2);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.works{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.work{background:var(--bg);padding:0;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:background .4s}
+.work:hover{background:var(--surface)}
+.work-art{position:relative;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line-soft)}
+.work-art svg{width:100%;height:100%;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.work:hover .work-art svg{transform:scale(1.045)}
+.work-art:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(27,25,21,.10),transparent 45%);pointer-events:none}
+.work-num{position:absolute;top:14px;left:16px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--muted);z-index:2}
+.work-tag{position:absolute;top:14px;right:16px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--accent-deep);border:1px solid rgba(191,74,34,.3);padding:4px 8px;background:rgba(243,240,232,.7);backdrop-filter:blur(4px);z-index:2}
+.work-info{display:grid;grid-template-columns:1fr auto;gap:8px 20px;padding:22px 24px 24px;align-items:baseline}
+.work-info h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.work-info .meta{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;grid-column:1/-1}
+.work-info .area{font-family:var(--mono);font-size:10px;color:var(--muted);white-space:nowrap}
+.work-arrow{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:6px;transition:color .3s,gap .3s}
+.work:hover .work-arrow{color:var(--accent-deep);gap:16px}
+.work-arrow:after{content:"→"}
+
+/* process — scroll moment */
+.process{position:relative}
+.process .wrap{position:relative}
+.process-rail{position:absolute;left:55px;top:0;bottom:0;width:1px;background:var(--line);z-index:0}
+.process-rail i{position:absolute;left:0;top:0;width:1px;height:0;background:var(--accent);display:block}
+.steps{display:grid;gap:0;margin-left:190px}
+.step{display:grid;grid-template-columns:120px 1fr;gap:40px;padding:44px 0;border-bottom:1px solid var(--line-soft);position:relative}
+.step:last-child{border-bottom:0}
+.step-num{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--dim);padding-top:6px}
+.step h3{margin:0 0 10px;font-size:24px;font-weight:800;letter-spacing:-.03em}
+.step p{margin:0;color:var(--muted);font-size:14.5px;line-height:1.8;max-width:520px}
+.step .tag{display:inline-block;margin-top:14px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);border:1px solid rgba(191,74,34,.3);padding:4px 9px}
+@media(max-width:800px){.process-rail{display:none}.steps{margin-left:0}.step{grid-template-columns:1fr;gap:8px}}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.price{background:var(--bg);padding:32px 28px 34px;display:flex;flex-direction:column;position:relative}
+.price.featured{background:var(--ink);color:var(--bg)}
+.price.featured .price-name,.price.featured .price-desc,.price.featured li{color:rgba(243,240,232,.72)}
+.price.featured .price-val{color:var(--bg)}
+.price.featured .price-cta{border-color:rgba(243,240,232,.4);color:var(--bg)}
+.price.featured .price-cta:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.price-badge{position:absolute;top:-1px;right:0;background:var(--accent);color:#fff;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;padding:6px 11px}
+.price-name{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-deep)}
+.price-val{margin:20px 0 6px;font-size:30px;font-weight:800;letter-spacing:-.04em}
+.price-val small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0}
+.price-desc{color:var(--muted);font-size:12.5px;line-height:1.65;margin:0 0 22px;min-height:60px}
+.price ul{list-style:none;margin:0 0 26px;padding:0;border-top:1px solid var(--line-soft)}
+.price li{padding:10px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px;color:var(--muted);display:flex;gap:10px}
+.price li:before{content:"—";color:var(--dim)}
+.price-cta{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border:1px solid var(--line);font-size:11.5px;font-weight:700;letter-spacing:.06em;text-decoration:none;color:var(--ink);transition:all .3s}
+.price-cta:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media(max-width:1000px){.price-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.price-grid{grid-template-columns:1fr}}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:start}
+.contact-info{display:flex;flex-direction:column;gap:0}
+.c-row{display:flex;justify-content:space-between;gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.c-row:first-child{border-top:1px solid var(--line)}
+.c-row .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);padding-top:4px;white-space:nowrap}
+.c-row .v{font-size:15px;font-weight:600;text-align:right}
+.c-row .v a{text-decoration:none;color:var(--ink)}
+.c-row .v a:hover{color:var(--accent-deep)}
+.c-note{margin-top:26px;color:var(--muted);font-size:13px;line-height:1.75;max-width:380px}
+form{background:var(--surface);border:1px solid var(--line);padding:38px 36px;position:relative}
+form:before{content:"";position:absolute;top:0;left:0;width:44px;height:3px;background:var(--accent)}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.f-field{display:flex;flex-direction:column;gap:7px;margin-bottom:18px}
+.f-field.full{grid-column:1/-1}
+.f-field label{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.f-field input,.f-field select,.f-field textarea{
+ font:inherit;font-size:14px;color:var(--ink);background:var(--bg);
+ border:1px solid var(--line);padding:12px 14px;width:100%;border-radius:0;
+ transition:border-color .25s,box-shadow .25s;appearance:none;
+}
+.f-field textarea{resize:vertical;min-height:110px}
+.f-field input:focus,.f-field select:focus,.f-field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(191,74,34,.12)}
+.f-field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236e6959' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.f-submit{width:100%;justify-content:center}
+.f-ok{display:none;margin-top:18px;padding:14px 16px;border:1px solid rgba(191,74,34,.4);background:var(--accent-soft);color:var(--accent-deep);font-size:13px;font-weight:600}
+.f-ok.show{display:block}
+@media(max-width:800px){.contact-grid{grid-template-columns:1fr;gap:44px}}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:34px 0 44px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--dim)}
+footer .mono{color:var(--dim)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.rv.on{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr;gap:20px}
+ .art{height:400px;margin-top:10px}
+ .about-grid{grid-template-columns:1fr;gap:44px}
+ .works{grid-template-columns:1fr}
+ .sec-head{grid-template-columns:1fr;gap:18px}
+ .sec-index{padding-top:0}
+}
+@media(max-width:560px){
+ section{padding:78px 0}
+ .hero{padding-top:120px}
+ h1{font-size:clamp(40px,11.5vw,56px)}
+ .f-grid{grid-template-columns:1fr}
+ .hero-facts{flex-wrap:wrap}
+ .hero-facts div{padding-right:18px}
+ .hero-facts div+div{padding-left:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .rv{opacity:1;transform:none}
+ .draw{stroke-dasharray:none;stroke-dashoffset:0}
+ h1 .w i{transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress"><i id="progressBar"></i></div>
+<nav id="nav">
+ <div class="wrap nav-in">
+  <a class="brand" href="#top"><b>Елена Морозова</b><span>архитектор · интерьеры</span></a>
+  <div class="nav-links">
+   <a href="#about">Обо мне</a>
+   <a href="#works">Проекты</a>
+   <a href="#services">Услуги и цены</a>
+   <a href="#contact">Контакты</a>
+  </div>
+  <a class="nav-cta" href="#contact">Обсудить проект</a>
+ </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+ <div class="wrap hero-grid">
+  <div>
+   <div class="overline rv"><span class="mono">архитектурное бюро · москва · с 2014 года</span></div>
+   <h1 id="heroTitle">Проектирую<br>пространства<br>с <em>характером</em></h1>
+   <p class="hero-desc rv d1">Частные дома, квартиры и интерьеры для тех, кто хочет жить в месте, которое отвечает его характеру — а не каталогу. Работаю от эскиза до авторского надзора.</p>
+   <div class="hero-actions rv d2">
+    <a class="btn" href="#works">Смотреть проекты <span>↓</span></a>
+    <a class="btn btn-ghost" href="#contact">Обсудить задачу</a>
+   </div>
+   <div class="hero-facts rv d3">
+    <div><b>47</b><span>реализованных проектов</span></div>
+    <div><b>12</b><span>лет практики</span></div>
+    <div><b>9</b><span>премий и наград</span></div>
+   </div>
+  </div>
+  <div class="art rv d2" aria-label="Чертёж фасада жилого дома">
+   <svg viewBox="0 0 560 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- drawing frame -->
+    <g class="stroke stroke-thin draw d5" opacity=".5">
+     <path d="M18 34V18h16M526 18h16v16M542 486v16h-16M34 502H18v-16"/>
+    </g>
+    <!-- ground -->
+    <g class="stroke draw d2">
+     <path d="M60 436H500"/>
+     <path d="M78 436l-14 22M120 436l-8 22M162 436l-4 22M204 436l0 22M246 436l4 22M288 436l8 22M330 436l12 22M372 436l16 22M414 436l20 22M456 436l24 22" class="stroke-thin" opacity=".5"/>
+    </g>
+    <!-- main volume -->
+    <g class="stroke draw d3">
+     <path d="M150 436V196h210v240"/>
+     <path d="M150 196h210" class="stroke-thin" opacity=".6"/>
+    </g>
+    <!-- roof slab + fin -->
+    <g class="stroke draw d3">
+     <path d="M132 196h246v14H132z" class="stroke-thin" opacity=".7"/>
+     <path d="M300 182v-34h34v34" class="stroke-accent"/>
+     <path d="M334 148h18" class="stroke-accent"/>
+    </g>
+    <!-- floor slabs -->
+    <g class="stroke draw d3" opacity=".75">
+     <path d="M150 300h210M150 368h210" class="stroke-thin"/>
+    </g>
+    <!-- window grid -->
+    <g class="stroke draw d4">
+     <path d="M178 218h44v64H178zM240 218h44v64H240zM302 218h44v64H302z"/>
+     <path d="M178 322h44v40H178zM240 322h44v40H240zM302 322h44v40H302z" class="stroke-thin"/>
+    </g>
+    <!-- glazed corner (accent) -->
+    <g class="stroke stroke-accent draw d4">
+     <path d="M344 218h16v82h-16zM344 322h16v46h-16z"/>
+     <path d="M360 196v240" opacity=".35" class="stroke-thin"/>
+    </g>
+    <!-- entrance -->
+    <g class="stroke draw d4">
+     <path d="M196 436v-52h36v52"/>
+     <path d="M204 436v-44h20v44" class="stroke-thin" opacity=".6"/>
+    </g>
+    <!-- annex volume -->
+    <g class="stroke draw d4" opacity=".85">
+     <path d="M392 436V260h58v176M392 260l29-30 29 30"/>
+     <path d="M406 300h30v30h-30zM436 300h-30" class="stroke-thin" opacity=".7"/>
+    </g>
+    <!-- dimension: height left -->
+    <g class="stroke stroke-thin draw d5">
+     <path d="M104 436V196" opacity=".45"/>
+     <path d="M96 436h16M96 196h16"/>
+     <path d="M96 316h8M96 256h8M96 368h8" opacity=".6"/>
+    </g>
+    <!-- dimension: width bottom -->
+    <g class="stroke stroke-thin draw d5">
+     <path d="M150 462h210M150 454v16M360 454v16" opacity=".8"/>
+    </g>
+    <!-- level marks right -->
+    <g class="stroke stroke-accent draw d5">
+     <path d="M366 196h14M366 300h14M366 368h14M366 436h14"/>
+     <path d="M380 196h6M380 300h6M380 368h6M380 436h6" opacity=".4" class="stroke-thin"/>
+    </g>
+    <!-- labels -->
+    <g class="fade-in">
+     <text x="52" y="330" transform="rotate(-90 52 330)" text-anchor="middle" class="dim-label">H = 12,4 м</text>
+     <text x="255" y="486" text-anchor="middle" class="dim-label">L = 24,0 м</text>
+     <text x="392" y="176" text-anchor="middle" class="dim-label">+12,400</text>
+     <text x="392" y="290" text-anchor="middle" opacity=".75">+6,300</text>
+     <text x="392" y="352" text-anchor="middle" opacity=".75">+3,150</text>
+     <text x="392" y="428" text-anchor="middle" opacity=".75">±0,000</text>
+     <!-- callouts -->
+     <text x="150" y="140">витражная стена</text>
+     <path d="M228 144l120-46" class="stroke stroke-thin" opacity=".4"/>
+     <text x="400" y="140">клинкер</text>
+     <path d="M448 146l-40 40" class="stroke stroke-thin" opacity=".4"/>
+     <text x="90" y="250">тёплый контур</text>
+     <path d="M176 254l-60 8" class="stroke stroke-thin" opacity=".4"/>
+    </g>
+   </svg>
+   <div class="art-caption">
+    <span class="mono">чертёж · фасад · дом у леса, подмосковье</span>
+    <span class="mono">масштаб 1:100</span>
+   </div>
+  </div>
+ </div>
+ <div class="scroll-hint" aria-hidden="true"><span>листайте</span><i></i></div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+ <div class="wrap">
+  <div class="sec-head rv">
+   <div class="sec-index">01 / обо мне</div>
+   <div>
+    <h2>Архитектор, который<br>начинает с человека,<br>а не с плана</h2>
+    <p class="sec-lead">Двенадцать лет я проектирую дома, квартиры и интерьеры, где люди действительно живут. Мой метод — сначала понять, как устроена жизнь заказчика, и только потом рисовать стены.</p>
+   </div>
+  </div>
+  <div class="about-grid">
+   <figure class="about-art rv">
+    <svg viewBox="0 0 460 560" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Портрет-эскиз архитектора за чертежом">
+     <rect x="24" y="24" width="412" height="512" class="stroke" opacity=".35"/>
+     <!-- window light -->
+     <path d="M24 24h140v150H24z" fill="#efe8d8" opacity=".7"/>
+     <path d="M64 24v150M24 99h140" class="stroke" opacity=".4"/>
+     <!-- figure sketch -->
+     <g class="stroke" stroke-width="1.3">
+      <circle cx="330" cy="150" r="46"/>
+      <path d="M284 216c4-60 26-92 46-92s42 32 46 92"/>
+      <path d="M252 300c8-70 36-104 78-104s70 34 78 104"/>
+      <path d="M300 208l-64 96M330 208l66 96" class="stroke-thin" opacity=".7"/>
+     </g>
+     <!-- drawing table -->
+     <g class="stroke">
+      <path d="M60 400h340v18H60z" class="fill-soft"/>
+      <path d="M60 418l-16 90M400 418l16 90M96 418v90M364 418v90" class="stroke-thin" opacity=".6"/>
+      <path d="M96 392l30-26h208l30 26" class="stroke-thin" opacity=".6"/>
+     </g>
+     <!-- blueprint sheet on table -->
+     <g class="stroke">
+      <path d="M150 372l160-40 20 16-160 40z" fill="#e7e0cf"/>
+      <path d="M170 366l120-30M182 374l104-26" class="stroke-thin" opacity=".6"/>
+      <path d="M176 370l60 14M196 364l60 14" class="stroke stroke-accent"/>
+     </g>
+     <!-- pencil -->
+     <path d="M318 352l46-12 8 30-46 12z" class="fill-accent"/>
+     <path d="M318 352l8-2 8 30-8 2z" fill="#1b1915" opacity=".85"/>
+     <!-- plant -->
+     <g class="stroke">
+      <path d="M70 400v-60M70 340c-18-6-26-22-24-40M70 352c16-4 24-18 22-34M70 366c-4-20 2-36 14-46" class="stroke-thin"/>
+      <path d="M56 400h28l-4 18H60z" class="fill-soft"/>
+     </g>
+     <!-- floor line -->
+     <path d="M24 500h412" class="stroke" opacity=".5"/>
+     <text x="36" y="530">эскиз · автопортрет за работой, 2024</text>
+    </svg>
+    <figcaption><span class="mono">иллюстрация</span><span class="mono">бумага, тушь</span></figcaption>
+   </figure>
+   <div class="about-copy">
+    <p><strong>Елена Морозова</strong> — архитектор, основатель бюро. Закончила МАрхИ (кафедра жилых зданий), работала в бюро Сергея Чобана и Ольги Усковой, в 2014-м открыла собственную практику.</p>
+    <p>Специализация — частные дома и загородные резиденции, квартиры в сталинках и новостройках, интерьеры «под ключ». Принцип простой: <strong>архитектура должна служить жизни, а не фотографии</strong>. Поэтому в каждом проекте я закладываю не только форму, но и сценарии — как семья будет жить в этом пространстве через пять и через пятнадцать лет.</p>
+    <p>Работаю в Москве и Подмосковье, веду проекты удалённо по всей России. На объекте бываю сам — авторский надзор это не формальность, а часть результата.</p>
+    <ul class="about-list">
+     <li><b>Образование</b><span>МАрхИ, 2009 · магистратура, Нидерланды, 2012</span></li>
+     <li><b>Стажировки</b><span>OMA (Роттердам), 2013</span></li>
+     <li><b>Награды</b><span>Best House Awards 2019, 2022 · Квартирный вопрос, 2021</span></li>
+     <li><b>Лицензия СРО</b><span>№ С-118-2014</span></li>
+     <li><b>Языки</b><span>русский, английский, нидерландский (читаю чертежи)</span></li>
+    </ul>
+    <div class="sig" aria-label="Подпись">
+     <svg viewBox="0 0 190 52" fill="none"><path class="sig-under" d="M6 44C40 40 60 46 96 42s70-8 88-4" opacity=".9"/><path d="M18 38c6-14 14-20 12-28 10 6 14 18 10 28-2-10-8-14-12-12M52 34c8-12 18-16 16-26 12 8 14 22 8 30M84 36c-4-12 2-22 10-24 2 10-2 20-8 26M118 34c10-10 22-10 24-22 8 8 4 24-10 30M148 32c8-8 20-8 22-20 4 10-4 24-18 26"/></svg>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ PORTFOLIO ============ -->
+<section class="portfolio" id="works">
+ <div class="wrap">
+  <div class="sec-head rv">
+   <div class="sec-index">02 / проекты</div>
+   <div>
+    <h2>Избранные работы<br>2019 — 2025</h2>
+    <p class="sec-lead">Каждый проект — это история: участок, семья, бюджет и ограничения. Ниже — четыре недавних кейса, от эскиза до заселения.</p>
+   </div>
+  </div>
+  <div class="works">
+
+   <a class="work rv" href="#contact">
+    <div class="work-art">
+     <span class="work-num">П-01</span><span class="work-tag">дом</span>
+     <svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="640" height="400" fill="#f3f0e8"/>
+      <path d="M0 320h640" class="stroke" opacity=".5"/>
+      <path d="M120 320V180h280v140" class="stroke" stroke-width="1.4"/>
+      <path d="M120 180l60-56h160l60 56" class="stroke" stroke-width="1.4"/>
+      <path d="M180 124h160" class="stroke-thin" opacity=".5"/>
+      <g class="stroke" opacity=".85">
+       <path d="M160 210h48v60H160zM232 210h48v60h-48zM304 210h48v60h-48z"/>
+       <path d="M160 300h48v20H160zM232 300h48v20h-48zM304 300h48v20h-48z" class="stroke-thin"/>
+       <path d="M400 250h70v70H400zM470 250h60v70h-60z" class="stroke-thin"/>
+      </g>
+      <path d="M188 320v-44h24v44" class="stroke stroke-accent"/>
+      <path d="M90 320h470" class="stroke-thin" opacity=".35" stroke-dasharray="4 6"/>
+      <path d="M120 352h400M120 366h400" class="stroke-thin" opacity=".25"/>
+      <circle cx="560" cy="90" r="34" class="stroke stroke-accent" opacity=".8"/>
+      <path d="M560 74v32M544 90h32" class="stroke stroke-accent" opacity=".8"/>
+      <text x="40" y="60">дом у леса</text>
+     </svg>
+    </div>
+    <div class="work-info">
+     <h3>Дом у леса</h3>
+     <span class="area">340 м² · 2025</span>
+     <span class="meta">загородный дом · одинцово · авторский надзор</span>
+     <span class="work-arrow">смотреть кейс</span>
+    </div>
+   </a>
+
+   <a class="work rv d1" href="#contact">
+    <div class="work-art">
+     <span class="work-num">П-02</span><span class="work-tag">квартира</span>
+     <svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="640" height="400" fill="#f0ece1"/>
+      <path d="M0 340h640M0 340V200" class="stroke" opacity=".4"/>
+      <path d="M80 340V160h480v180" class="stroke" stroke-width="1.4"/>
+      <path d="M80 160h480" class="stroke stroke-thick"/>
+      <g class="stroke" opacity=".8">
+       <path d="M120 200h120v140H120z"/>
+       <path d="M268 200h120v140h-120zM416 200h120v140h-120z"/>
+      </g>
+      <path d="M300 340v-90h40v90" class="stroke stroke-accent"/>
+      <path d="M268 240h120M416 240h120" class="stroke-thin" opacity=".4"/>
+      <path d="M140 220v100M288 220v100M436 220v100" class="stroke-thin" opacity=".3"/>
+      <rect x="120" y="200" width="120" height="140" fill="#e7e0cf" opacity=".5"/>
+      <text x="120" y="120">квартира в сталинке</text>
+      <path d="M120 132v8h-40" class="stroke stroke-accent"/>
+     </svg>
+    </div>
+    <div class="work-info">
+     <h3>Квартира в сталинке</h3>
+     <span class="area">118 м² · 2024</span>
+     <span class="meta">жилая квартира · хабаровская · только проект</span>
+     <span class="work-arrow">смотреть кейс</span>
+    </div>
+   </a>
+
+   <a class="work rv d2" href="#contact">
+    <div class="work-art">
+     <span class="work-num">П-03</span><span class="work-tag">интерьер</span>
+     <svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="640" height="400" fill="#f3f0e8"/>
+      <path d="M0 300h640" class="stroke" opacity=".5"/>
+      <path d="M140 300V140h360v160" class="stroke" stroke-width="1.4"/>
+      <path d="M140 140l80-56h200l80 56" class="stroke" stroke-width="1.4"/>
+      <path d="M140 300V120M500 300V120" class="stroke-thin" opacity=".4"/>
+      <path d="M140 180h360M140 240h360" class="stroke-thin" opacity=".45"/>
+      <g class="stroke" opacity=".8">
+       <path d="M170 190v90M230 190v90M290 190v90M350 190v90M410 190v90M460 190v90" class="stroke-thin"/>
+       <path d="M150 250h340" class="stroke-thin" opacity=".4"/>
+      </g>
+      <path d="M300 300v-60h60v60" class="stroke stroke-accent"/>
+      <path d="M316 240c0-18 12-30 28-30s28 12 28 30" class="stroke stroke-accent"/>
+      <circle cx="344" cy="196" r="4" class="fill-accent"/>
+      <text x="60" y="110">ресторан «тальник»</text>
+      <path d="M190 122l150 8" class="stroke stroke-thin" opacity=".4"/>
+     </svg>
+    </div>
+    <div class="work-info">
+     <h3>Ресторан «Тальник»</h3>
+     <span class="area">520 м² · 2023</span>
+     <span class="meta">общественное пространство · интерьеры · kazan</span>
+     <span class="work-arrow">смотреть кейс</span>
+    </div>
+   </a>
+
+   <a class="work rv d3" href="#contact">
+    <div class="work-art">
+     <span class="work-num">П-04</span><span class="work-tag">реконструкция</span>
+     <svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+      <rect width="640" height="400" fill="#efe9dc"/>
+      <path d="M0 320h640" class="stroke" opacity=".5"/>
+      <path d="M110 320V170h180v150M290 320V120h190v200" class="stroke" stroke-width="1.4"/>
+      <path d="M110 170h360" class="stroke stroke-thick"/>
+      <path d="M290 120h190v-14H290z" class="stroke" stroke-width="1.4"/>
+      <g class="stroke" opacity=".8">
+       <path d="M140 200h40v50h-40zM210 200h40v50h-40zM140 270h40v30h-40zM210 270h40v30h-40z"/>
+       <path d="M320 160h50v140h-50zM400 160h50v140h-50z"/>
+       <path d="M320 160v140M375 160v140M400 160v140M450 160v140" class="stroke-thin" opacity=".5"/>
+      </g>
+      <path d="M336 300v-50a20 20 0 0 1 40 0v50" class="stroke stroke-accent"/>
+      <path d="M110 170l180-50 180 50" class="stroke stroke-accent" stroke-dasharray="5 5" opacity=".7"/>
+      <path d="M110 140l180-50 180 50" class="stroke-thin" opacity=".3"/>
+      <text x="60" y="90">флигель усадьбы</text>
+      <path d="M110 102v8h-30" class="stroke stroke-accent"/>
+     </svg>
+    </div>
+    <div class="work-info">
+     <h3>Флигель усадьбы</h3>
+     <span class="area">240 м² · 2022</span>
+     <span class="meta">реконструкция · тверская область · полный цикл</span>
+     <span class="work-arrow">смотреть кейс</span>
+    </div>
+   </a>
+
+  </div>
+ </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="process" id="process">
+ <div class="wrap">
+  <div class="sec-head rv">
+   <div class="sec-index">03 / как я работаю</div>
+   <div>
+    <h2>Четыре этапа<br>от разговора<br>до ключей</h2>
+    <p class="sec-lead">Прозрачный процесс без сюрпризов в смете. На каждом этапе вы видите, что происходит и почему.</p>
+   </div>
+  </div>
+  <div class="process-rail" aria-hidden="true"><i id="railFill"></i></div>
+  <div style="position:relative">
+  <div class="steps">
+   <div class="step rv">
+    <div class="step-num">ЭТАП 01</div>
+    <div>
+     <h3>Знакомство и ТЗ</h3>
+     <p>Встреча в бюро или у вас дома. Обсуждаем образ жизни, состав семьи, бюджет, участок. Фиксируем техническое задание и точную стоимость проекта — до начала работы.</p>
+     <span class="tag">1–2 недели</span>
+    </div>
+   </div>
+   <div class="step rv">
+    <div class="step-num">ЭТАП 02</div>
+    <div>
+     <h3>Эскизы и концепция</h3>
+     <p>Планировки, объёмы, световые сценарии. 2–3 варианта концепции с 3D-визуализацией. Выбираем направление, от которого «да, это оно».</p>
+     <span class="tag">3–5 недель</span>
+    </div>
+   </div>
+   <div class="step rv">
+    <div class="step-num">ЭТАП 03</div>
+    <div>
+     <h3>Рабочая документация</h3>
+     <p>Полный комплект чертежей для строителей и сметчиков: планы, разрезы, узлы, спецификации. Согласования с технадзором и экспертными организациями — на мне.</p>
+     <span class="tag">6–10 недель</span>
+    </div>
+   </div>
+   <div class="step rv">
+    <div class="step-num">ЭТАП 04</div>
+    <div>
+     <h3>Авторский надзор</h3>
+     <p>Выезды на объект, контроль материалов и узлов, работа с прорабом. Приезжаю на ключевые этапы — от котлована до чистовой отделки. Дом строится по проекту, а не «как получится».</p>
+     <span class="tag">до завершения</span>
+    </div>
+   </div>
+  </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="services" style="padding-top:40px">
+ <div class="wrap">
+  <div class="sec-head rv">
+   <div class="sec-index">04 / услуги и цены</div>
+   <div>
+    <h2>Услуги и<br>стоимость</h2>
+    <p class="sec-lead">Цены фиксируются в договоре до начала работы. Смета не «плывёт» по ходу проекта — я несу ответственность за свои цифры.</p>
+   </div>
+  </div>
+  <div class="price-grid">
+   <div class="price rv">
+    <div class="price-name">Консультация</div>
+    <div class="price-val">8 000 ₽<small> / час</small></div>
+    <p class="price-desc">Разбор участка, планировки или готового проекта. Письменные рекомендации после встречи.</p>
+    <ul>
+     <li>до 3 часов очно или онлайн</li>
+     <li>разбор вашего материала</li>
+     <li>план действий и ориентиры бюджета</li>
+    </ul>
+    <a class="price-cta" href="#contact">Записаться</a>
+   </div>
+   <div class="price featured rv d1">
+    <div class="price-badge">частый выбор</div>
+    <div class="price-name">Эскизный проект</div>
+    <div class="price-val">от 45 000 ₽<small> / проект</small></div>
+    <p class="price-desc">Концепция с планировками и визуализациями. Для проверки идеи до полной документации.</p>
+    <ul>
+     <li>обмерный план</li>
+     <li>2–3 планировочных варианта</li>
+     <li>3D-визуализации ключевых пространств</li>
+     <li>предварительная смета на черновые работы</li>
+    </ul>
+    <a class="price-cta" href="#contact">Заказать эскизы</a>
+   </div>
+   <div class="price rv d2">
+    <div class="price-name">Рабочий проект</div>
+    <div class="price-val">от 120 000 ₽<small> / проект</small></div>
+    <p class="price-desc">Полная документация для строительства. Квартира, дом, реконструкция — от планировки до спецификаций.</p>
+    <ul>
+     <li>все разделы АР и КЖ</li>
+     <li>3D-визуализации всех помещений</li>
+     <li>согласование с застройщиком/технадзором</li>
+     <li>подбор материалов и оборудования</li>
+    </ul>
+    <a class="price-cta" href="#contact">Обсудить проект</a>
+   </div>
+   <div class="price rv d3">
+    <div class="price-name">Авторский надзор</div>
+    <div class="price-val">от 25 000 ₽<small> / месяц</small></div>
+    <p class="price-desc">Сопровождение строительства и ремонта. Контроль узлов, материалов и подрядчиков на объекте.</p>
+    <ul>
+     <li>выезды на объект по графику</li>
+     <li>разбор исполнительной документации</li>
+     <li>работа с прорабом и сметчиком</li>
+     <li>приёмка скрытых работ</li>
+    </ul>
+    <a class="price-cta" href="#contact">Нужен надзор</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact" style="padding-top:60px">
+ <div class="wrap">
+  <div class="sec-head rv">
+   <div class="sec-index">05 / контакты</div>
+   <div>
+    <h2>Расскажите<br>о вашей задаче</h2>
+    <p class="sec-lead">Оставьте заявку — отвечу в течение рабочего дня. Если удобнее, позвоните или напишите напрямую.</p>
+   </div>
+  </div>
+  <div class="contact-grid">
+   <div class="contact-info rv">
+    <div class="c-row"><span class="k">Телефон</span><span class="v"><a href="tel:+74951203456">+7 (495) 120-34-56</a></span></div>
+    <div class="c-row"><span class="k">Почта</span><span class="v"><a href="mailto:hello@morozova-arch.ru">hello@morozova-arch.ru</a></span></div>
+    <div class="c-row"><span class="k">Бюро</span><span class="v">Москва, ул. Мясницкая, 13, стр. 21<br><span style="font-weight:400;color:var(--muted);font-size:13px">вход со двора, 3 этаж</span></span></div>
+    <div class="c-row"><span class="k">Режим</span><span class="v">пн–пт 10:00–19:00<br><span style="font-weight:400;color:var(--muted);font-size:13px">выезды на объект — по договорённости</span></span></div>
+    <div class="c-row"><span class="k">Мессенджеры</span><span class="v"><a href="https://t.me/morozova_arch" rel="noopener">Telegram</a> · <a href="https://wa.me/74951203456" rel="noopener">WhatsApp</a></span></div>
+    <p class="c-note">Первичная консультация по телефону — бесплатно, 15–20 минут. Этого достаточно, чтобы понять, подходим ли мы друг другу.</p>
+   </div>
+   <form class="rv d1" id="contactForm" novalidate>
+    <div class="f-grid">
+     <div class="f-field"><label for="f-name">Ваше имя</label><input id="f-name" name="name" type="text" required placeholder="Как к вам обращаться"></div>
+     <div class="f-field"><label for="f-phone">Телефон или почта</label><input id="f-phone" name="contact" type="text" required placeholder="+7 ___ ___-__-__"></div>
+     <div class="f-field full"><label for="f-type">Тип задачи</label>
+      <select id="f-type" name="type">
+       <option>Загородный дом</option>
+       <option>Квартира / интерьер</option>
+       <option>Реконструкция</option>
+       <option>Коммерческое пространство</option>
+       <option>Авторский надзор</option>
+       <option>Другое / консультация</option>
+      </select>
+     </div>
+     <div class="f-field full"><label for="f-msg">О задаче</label><textarea id="f-msg" name="msg" placeholder="Площадь, город, сроки, что уже есть — эскизы, участок, старый проект"></textarea></div>
+    </div>
+    <button class="btn f-submit" type="submit">Отправить заявку →</button>
+    <div class="f-ok" id="f-ok">Заявка принята. Ответ придёт на указанный контакт в течение рабочего дня.</div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;width:100%">
+  <span class="mono">© 2026 Елена Морозова · архитектурное бюро</span>
+  <span class="mono">Сделано с чертежной точностью</span>
+ </div>
+</footer>
+
+<script>
+(() => {
+ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const $ = s => document.querySelector(s);
+ const $$ = s => [...document.querySelectorAll(s)];
+
+ // nav hide/show + progress
+ const nav = $('#nav'), bar = $('#progressBar');
+ let lastY = 0;
+ const onScroll = () => {
+  const y = scrollY;
+  nav.classList.toggle('scrolled', y > 30);
+  nav.classList.toggle('hidden', y > 500 && y > lastY + 4);
+  if (y < lastY - 4) nav.classList.remove('hidden');
+  lastY = y;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.width = (max > 0 ? y / max * 100 : 0) + '%';
+  // process rail
+  const rail = $('#railFill');
+  if (rail) {
+   const sec = $('.process').getBoundingClientRect();
+   const total = sec.height - innerHeight;
+   const p = total > 0 ? Math.min(1, Math.max(0, -sec.top / total)) : 0;
+   rail.style.height = (p * 100) + '%';
+  }
+ };
+ addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+ // hero title words
+ const h1 = $('#heroTitle');
+ h1.innerHTML = h1.innerHTML.split(/<br\s*\/?>/i).map(line =>
+  line.split(/\s+/).map(w => `<span class="w"><i>${w}</i></span>`).join(' ')
+ ).join('<br>');
+ $$('#heroTitle .w i').forEach((el,i) => el.style.transitionDelay = (140 + i * 75) + 'ms');
+ requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('loaded')));
+
+ // line-draw: measure every leaf path inside .draw groups
+ if (!reduce) {
+  const dl = {d2:.35,d3:.6,d4:.85,d5:1.05};
+  $$('.art .draw').forEach(el => {
+   const d = el.classList ? [...el.classList].find(c => dl[c]) : null;
+   const delay = (dl[d] || 0) * 1000;
+   const isGeo = /^(path|line|rect|circle|ellipse|polyline|polygon)$/i.test(el.tagName);
+   const targets = isGeo ? [el] : [...el.querySelectorAll('path,line,rect,circle,ellipse,polyline,polygon')];
+   targets.forEach(t => {
+    try {
+     const len = t.getTotalLength();
+     t.style.strokeDasharray = len;
+     t.style.strokeDashoffset = len;
+     t.animate([{strokeDashoffset:len},{strokeDashoffset:0}],
+      {duration:1500,delay,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});
+    } catch(e) {}
+   });
+  });
+ }
+
+ // reveal on scroll
+ const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+ }), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+ $$('.rv').forEach(el => io.observe(el));
+
+ // form
+ $('#contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, ok = $('#f-ok');
+  if (!f.name.value.trim() || !f.contact.value.trim()) {
+   ok.textContent = 'Заполните имя и контакт — без них некуда ответить.';
+   ok.classList.add('show'); return;
+  }
+  ok.textContent = 'Заявка принята. Ответ придёт на указанный контакт в течение рабочего дня.';
+  ok.classList.add('show');
+  f.reset();
+ });
+})();
+</script>
+</body>
+</html>
